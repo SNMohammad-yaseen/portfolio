@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Yaseen — SAP Integration Developer</title>
+<meta name="description" content="SAP Certified Associate Integration Developer. SAP CPI, BTP, API Management. Available for SAP developer, integration trainee, and BTP associate roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080c12;
+  --bg1:#0c1219;
+  --bg2:#101720;
+  --bg3:#141d28;
+  --border:#1e2d3d;
+  --border2:#253547;
+  --border3:#2e4260;
+  --blue:#2d7dd2;
+  --blue2:#1a5fa8;
+  --blue-hi:#4a9eed;
+  --blue-glow:rgba(45,125,210,0.15);
+  --blue-line:rgba(45,125,210,0.25);
+  --green:#22c55e;
+  --green-dim:rgba(34,197,94,0.08);
+  --amber:#d97706;
+  --red:#dc2626;
+  --text:#e2eaf4;
+  --text2:#6b8299;
+  --text3:#3d5166;
+  --font:'Inter',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --r:6px;
+  --r2:10px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden}
+::selection{background:rgba(45,125,210,0.3);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--blue2);border-radius:2px}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(8,12,18,0.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-dot{width:7px;height:7px;background:var(--blue-hi);border-radius:50%}
+.nav-name{font-size:13px;font-weight:600;letter-spacing:0.02em;color:var(--text)}
+.nav-role{font-size:12px;color:var(--text3);font-family:var(--mono)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:12px;color:var(--text2);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-hire{
+  font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  padding:8px 20px;border:1px solid var(--blue);color:var(--blue-hi);
+  background:rgba(45,125,210,0.06);border-radius:var(--r);
+  text-decoration:none;transition:all .2s;
+}
+.nav-hire:hover{background:rgba(45,125,210,0.14);color:#fff}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:100px 48px 80px;position:relative;overflow:hidden;
+}
+#hero-canvas{position:absolute;inset:0;opacity:.6}
+.hero-grid{
+  position:relative;z-index:1;max-width:1140px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:center;
+}
+.hero-left{}
+.hero-status{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 14px 5px 10px;border:1px solid rgba(34,197,94,0.25);
+  background:rgba(34,197,94,0.04);border-radius:99px;
+  font-size:11px;font-weight:500;color:var(--green);
+  letter-spacing:0.06em;text-transform:uppercase;margin-bottom:28px;
+}
+.status-pulse{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1{font-size:clamp(32px,4vw,54px);font-weight:700;line-height:1.1;letter-spacing:-0.025em;margin-bottom:6px}
+.hero-h1 span{color:var(--blue-hi)}
+.hero-sub{font-size:16px;font-weight:300;color:var(--text2);margin-bottom:32px;line-height:1.7;max-width:500px}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-p{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 24px;background:var(--blue);color:#fff;
+  font-size:13px;font-weight:600;letter-spacing:0.02em;
+  border:none;border-radius:var(--r);cursor:pointer;text-decoration:none;transition:all .2s;
+}
+.btn-p:hover{background:var(--blue-hi);transform:translateY(-1px)}
+.btn-g{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 24px;background:transparent;color:var(--text2);
+  font-size:13px;font-weight:500;letter-spacing:0.02em;
+  border:1px solid var(--border2);border-radius:var(--r);cursor:pointer;text-decoration:none;transition:all .2s;
+}
+.btn-g:hover{border-color:var(--border3);color:var(--text)}
+.hero-meta{display:flex;gap:36px;flex-wrap:wrap}
+.meta-item{}
+.meta-num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text);letter-spacing:-0.02em}
+.meta-num span{font-size:14px;color:var(--blue-hi);font-weight:600}
+.meta-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+
+/* Hero right panel */
+.hero-right{}
+.info-card{
+  background:var(--bg1);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;
+}
+.ic-header{
+  padding:14px 20px;background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ic-title{font-size:11px;font-family:var(--mono);color:var(--text2);letter-spacing:0.04em}
+.ic-dots{display:flex;gap:6px}
+.ic-dot{width:9px;height:9px;border-radius:50%}
+.ic-body{padding:20px}
+.ic-row{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--border);gap:12px;
+}
+.ic-row:last-child{border:none;padding-bottom:0}
+.ic-key{font-size:11px;font-family:var(--mono);color:var(--text3);flex-shrink:0;padding-top:1px}
+.ic-val{font-size:13px;color:var(--text);text-align:right;line-height:1.5}
+.ic-val.mono{font-family:var(--mono);font-size:12px}
+.ic-tag{
+  display:inline-block;padding:2px 8px;
+  font-size:10px;font-family:var(--mono);border-radius:3px;
+  background:rgba(45,125,210,0.1);border:1px solid rgba(45,125,210,0.2);color:var(--blue-hi);
+  margin:2px 2px 0 0;
+}
+
+/* ── DIVIDER ── */
+.section-divider{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ── SECTION WRAPPER ── */
+.section{padding:90px 48px}
+.section.alt{background:var(--bg1)}
+.s-wrap{max-width:1140px;margin:0 auto}
+.s-header{margin-bottom:52px}
+.s-eyebrow{font-size:11px;font-family:var(--mono);color:var(--blue);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px}
+.s-title{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-0.02em;margin-bottom:12px}
+.s-desc{font-size:15px;color:var(--text2);max-width:520px;line-height:1.7}
+
+/* ── CREDENTIAL ── */
+.cred-wrap{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.badge-stage{display:flex;justify-content:center}
+.badge-outer{
+  width:220px;height:240px;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;
+  cursor:default;transition:box-shadow .3s;
+  transform-style:preserve-3d;will-change:transform;position:relative;
+}
+.badge-outer::before{
+  content:'';position:absolute;inset:-1px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(45,125,210,0.4),transparent 60%,rgba(45,125,210,0.15));
+  z-index:0;pointer-events:none;
+}
+.badge-outer > *{position:relative;z-index:1}
+.badge-logo{
+  width:56px;height:56px;
+  background:var(--blue);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.badge-logo svg{width:28px;height:28px}
+.badge-cert-name{
+  font-size:11px;font-weight:600;text-align:center;
+  color:var(--text2);line-height:1.5;padding:0 20px;letter-spacing:0.02em;
+}
+.badge-cert-name strong{display:block;color:var(--text);font-size:13px;margin-bottom:4px}
+.badge-year-pill{
+  padding:4px 14px;border-radius:99px;
+  background:rgba(45,125,210,0.1);border:1px solid rgba(45,125,210,0.25);
+  font-family:var(--mono);font-size:12px;color:var(--blue-hi);
+}
+.cred-text{}
+.cred-headline{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-bottom:14px;line-height:1.2}
+.cred-body{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:24px}
+.cred-points{display:grid;gap:10px}
+.cred-point{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+}
+.cred-point-icon{
+  width:20px;height:20px;flex-shrink:0;margin-top:1px;
+  color:var(--blue-hi);
+}
+.cred-point-text{font-size:13px;color:var(--text2);line-height:1.5}
+
+/* ── TECH STACK ── */
+.stack-canvas-wrap{
+  border:1px solid var(--border);border-radius:var(--r2);
+  background:var(--bg2);overflow:hidden;position:relative;
+}
+.stack-canvas-hint{
+  position:absolute;bottom:14px;right:16px;
+  font-size:11px;font-family:var(--mono);color:var(--text3);
+  pointer-events:none;
+}
+#stack-canvas{width:100%;height:480px;display:block;cursor:crosshair}
+.stack-legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proj-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.proj-card:hover{border-color:var(--border3);transform:translateY(-2px)}
+.proj-top-bar{height:2px;background:var(--border)}
+.proj-card:hover .proj-top-bar{background:linear-gradient(90deg,var(--blue),var(--blue-hi))}
+.proj-inner{padding:28px}
+.proj-tag{
+  font-size:10px;font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--blue);background:var(--blue-glow);border:1px solid var(--blue-line);
+  padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:14px;
+}
+.proj-title{font-size:17px;font-weight:700;letter-spacing:-0.01em;margin-bottom:10px}
+.proj-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:20px}
+.pipeline-track{
+  padding:16px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:16px;
+}
+.track-label{font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+.track-steps{display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:4px}
+.t-step{
+  flex-shrink:0;padding:5px 10px;font-size:11px;font-family:var(--mono);
+  background:var(--bg2);border:1px solid var(--border);border-radius:4px;
+  color:var(--text2);transition:all .2s;white-space:nowrap;
+}
+.t-step.active{background:rgba(45,125,210,0.12);border-color:rgba(45,125,210,.4);color:var(--blue-hi)}
+.t-arrow{color:var(--text3);font-size:10px;padding:0 4px;flex-shrink:0}
+.proj-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{
+  font-size:10px;font-family:var(--mono);padding:3px 9px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:3px;color:var(--text3);
+}
+
+/* spike */
+.spike-wrap{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:16px;overflow:hidden;
+}
+.spike-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--border);
+}
+.spike-title{font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.08em}
+.spike-trigger{
+  font-size:10px;font-family:var(--mono);color:var(--red);
+  background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.25);
+  padding:3px 10px;border-radius:3px;cursor:pointer;transition:all .2s;
+}
+.spike-trigger:hover{background:rgba(220,38,38,0.15)}
+#spike-canvas{width:100%;height:110px;display:block}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact-left{}
+.contact-headline{font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-bottom:14px}
+.contact-body{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:28px}
+.contact-links{display:grid;gap:10px}
+.c-link{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);text-decoration:none;transition:border-color .2s;
+}
+.c-link:hover{border-color:var(--border3)}
+.c-link-icon{
+  width:32px;height:32px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--blue-hi);font-size:14px;
+}
+.c-link-label{font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:2px}
+.c-link-val{font-size:13px;color:var(--text);font-weight:500}
+
+/* Postman form */
+.pm-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.pm-topbar{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:var(--bg3);border-bottom:1px solid var(--border);
+}
+.pm-circle{width:10px;height:10px;border-radius:50%}
+.pm-title{font-size:11px;font-family:var(--mono);color:var(--text3);margin-left:4px}
+.pm-method-row{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid var(--border);
+}
+.pm-method-badge{
+  font-size:11px;font-family:var(--mono);font-weight:500;
+  padding:4px 10px;border-radius:3px;
+  background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);color:var(--green);
+}
+.pm-endpoint{
+  flex:1;font-family:var(--mono);font-size:12px;color:var(--text2);
+  padding:6px 10px;background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r);outline:none;transition:border-color .2s;
+}
+.pm-endpoint:focus{border-color:var(--border3)}
+.pm-send{
+  font-size:12px;font-weight:600;font-family:var(--mono);letter-spacing:0.04em;
+  padding:7px 16px;background:var(--blue);color:#fff;
+  border:none;border-radius:var(--r);cursor:pointer;transition:background .2s;
+  white-space:nowrap;
+}
+.pm-send:hover{background:var(--blue-hi)}
+.pm-send:disabled{opacity:.45;cursor:not-allowed}
+.pm-form{padding:16px;display:grid;gap:8px}
+.pm-row{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px}
+.pm-key{font-size:11px;font-family:var(--mono);color:var(--blue);padding-top:1px}
+.pm-input{
+  font-family:var(--mono);font-size:12px;color:var(--text);
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r);
+  padding:7px 10px;outline:none;transition:border-color .2s;width:100%;
+}
+.pm-input:focus{border-color:var(--border3)}
+.pm-ta{resize:vertical;min-height:64px}
+.pm-select{cursor:pointer}
+.pm-terminal{
+  margin:8px 0 0;padding:12px 14px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r);font-family:var(--mono);font-size:11px;
+  line-height:1.8;display:none;min-height:72px;
+}
+.pm-terminal.on{display:block}
+.t-line{color:var(--text3)}
+.t-ok{color:var(--green);font-weight:500}
+.t-err{color:var(--red)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg1);border-top:1px solid var(--border);
+  padding:36px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-left{font-size:12px;color:var(--text3)}
+.footer-left strong{color:var(--text2)}
+.footer-right{display:flex;gap:20px}
+.footer-right a{font-size:12px;color:var(--text3);text-decoration:none;transition:color .2s}
+.footer-right a:hover{color:var(--text2)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}
+.rv-d2{transition-delay:.16s}
+.rv-d3{transition-delay:.24s}
+.rv-d4{transition-delay:.32s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #nav{padding:0 20px}
+  .nav-links{display:none}
+  .section{padding:64px 20px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-right{display:none}
+  #hero{padding:90px 20px 60px}
+  .cred-wrap{grid-template-columns:1fr}
+  .badge-stage{margin-bottom:8px}
+  .proj-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  footer{padding:28px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <div class="nav-dot"></div>
+    <div>
+      <div class="nav-name">Mohammad Yaseen</div>
+      <div class="nav-role">sap-integration-developer</div>
+    </div>
+  </div>
+  <nav class="nav-links" aria-label="Page sections">
+    <a href="#credential">Credential</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="nav-hire">Hire Me</a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero" aria-label="Introduction">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-status"><div class="status-pulse"></div>Available — SAP CPI / BTP Roles</div>
+      <h1 class="hero-h1">
+        Enterprise integration<br>
+        <span>built from scratch.</span>
+      </h1>
+      <p class="hero-sub">
+        I'm Mohammad Yaseen — <strong>SAP Certified Associate Integration Developer (2026)</strong>, B.Tech Computer Science graduate with CGPA 8.70. I design iFlows, API proxies, and data transformation pipelines on SAP BTP — learned entirely through self-study, zero university credit.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-p">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2L2 14M2 2l12 12" stroke-linecap="round"/></svg>
+          Get in Touch
+        </a>
+        <a href="#projects" class="btn-g">View Projects →</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><div class="meta-num">8.70<span>/10</span></div><div class="meta-label">CGPA</div></div>
+        <div class="meta-item"><div class="meta-num">2026</div><div class="meta-label">SAP Certified</div></div>
+        <div class="meta-item"><div class="meta-num">2</div><div class="meta-label">iFlow Projects</div></div>
+        <div class="meta-item"><div class="meta-num">3<span>+</span></div><div class="meta-label">Languages</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="info-card">
+        <div class="ic-header">
+          <span class="ic-title">profile.json</span>
+          <div class="ic-dots">
+            <div class="ic-dot" style="background:#3d5166"></div>
+            <div class="ic-dot" style="background:#3d5166"></div>
+            <div class="ic-dot" style="background:#3d5166"></div>
+          </div>
+        </div>
+        <div class="ic-body">
+          <div class="ic-row">
+            <span class="ic-key">role</span>
+            <span class="ic-val">SAP CPI Developer</span>
+          </div>
+          <div class="ic-row">
+            <span class="ic-key">cert</span>
+            <span class="ic-val mono" style="color:var(--blue-hi)">SAP-C02 · 2026</span>
+          </div>
+          <div class="ic-row">
+            <span class="ic-key">degree</span>
+            <span class="ic-val mono">B.Tech CSE · 8.70</span>
+          </div>
+          <div class="ic-row">
+            <span class="ic-key">location</span>
+            <span class="ic-val">Kadapa, AP — India</span>
+          </div>
+          <div class="ic-row">
+            <span class="ic-key">targets</span>
+            <div class="ic-val" style="text-align:right">
+              <span class="ic-tag">India</span>
+              <span class="ic-tag">Gulf / MENA</span>
+              <span class="ic-tag">Remote</span>
+            </div>
+          </div>
+          <div class="ic-row">
+            <span class="ic-key">status</span>
+            <span class="ic-val" style="color:var(--green);font-size:12px;font-family:var(--mono)">● OPEN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ══════════════ CREDENTIAL ══════════════ -->
+<section class="section" id="credential">
+  <div class="s-wrap">
+    <div class="cred-wrap">
+      <div class="badge-stage rv">
+        <div class="badge-outer" id="badge-card">
+          <div class="badge-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="badge-cert-name">
+            <strong>SAP Certified Associate</strong>
+            Integration Developer
+          </div>
+          <div class="badge-year-pill">2026</div>
+        </div>
+      </div>
+      <div class="cred-text">
+        <div class="s-eyebrow rv">Verified Credential</div>
+        <h2 class="cred-headline rv rv-d1">Not a course certificate.<br>Not a workshop attendance slip.</h2>
+        <p class="cred-body rv rv-d2">
+          This is the official SAP Learning verified digital badge — earned by completing the full iFlow development, API lifecycle management, and SAP BTP runtime monitoring path. Self-directed. Self-funded. Zero university credit hours. Completed while maintaining a CGPA of 8.70.
+        </p>
+        <div class="cred-points rv rv-d3">
+          <div class="cred-point">
+            <svg class="cred-point-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v16M2 10h16" stroke-linecap="round"/></svg>
+            <span class="cred-point-text">iFlow development, adapter configuration, payload transformation across cloud and on-premise systems</span>
+          </div>
+          <div class="cred-point">
+            <svg class="cred-point-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 3" stroke-linecap="round"/></svg>
+            <span class="cred-point-text">API lifecycle management: proxy design, key verification, quota policies, rate limiting, spike arrest</span>
+          </div>
+          <div class="cred-point">
+            <svg class="cred-point-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="16" height="12" rx="2"/><path d="M6 5V4a2 2 0 014 0v1" stroke-linecap="round"/></svg>
+            <span class="cred-point-text">SAP BTP Operations Cockpit monitoring, message pipeline debugging, runtime log analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ══════════════ TECH STACK ══════════════ -->
+<section class="section alt" id="stack">
+  <div class="s-wrap">
+    <div class="s-header">
+      <div class="s-eyebrow rv">Architecture Board</div>
+      <h2 class="s-title rv rv-d1">Core Ecosystem &amp; Skills</h2>
+      <p class="s-desc rv rv-d2">Hover any node to see connected skills. Every item has been applied in a real integration context.</p>
+    </div>
+    <div class="stack-canvas-wrap rv rv-d3">
+      <canvas id="stack-canvas" role="img" aria-label="Interactive skill dependency graph"></canvas>
+      <div class="stack-canvas-hint">Hover to explore connections</div>
+    </div>
+    <div class="stack-legend rv rv-d4">
+      <div class="legend-item"><div class="legend-dot" style="background:#2d7dd2"></div>SAP Platforms</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Protocols &amp; APIs</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#d97706"></div>Data &amp; Scripting</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#9333ea"></div>Dev Tools</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ══════════════ PROJECTS ══════════════ -->
+<section class="section" id="projects">
+  <div class="s-wrap">
+    <div class="s-header">
+      <div class="s-eyebrow rv">Self-Directed Builds</div>
+      <h2 class="s-title rv rv-d1">Projects</h2>
+      <p class="s-desc rv rv-d2">Built on a live SAP BTP trial account. Real iFlow execution logs. Real Postman test results.</p>
+    </div>
+    <div class="proj-grid">
+
+      <!-- Project 1 -->
+      <div class="proj-card rv">
+        <div class="proj-top-bar"></div>
+        <div class="proj-inner">
+          <span class="proj-tag">SAP CPI · iFlow</span>
+          <h3 class="proj-title">Daily Currency &amp; Invoice Sync</h3>
+          <p class="proj-desc">
+            An automated iFlow that fetches live exchange rates from an external REST API, transforms multi-currency invoice records, and syncs processed data into an SAP backend via Timer Start Events — eliminating manual data entry completely.
+          </p>
+          <div class="pipeline-track">
+            <div class="track-label">iFlow execution pipeline</div>
+            <div class="track-steps" id="pipe1">
+              <span class="t-step" data-idx="0">Timer Start</span>
+              <span class="t-arrow">›</span>
+              <span class="t-step" data-idx="1">REST Fetch</span>
+              <span class="t-arrow">›</span>
+              <span class="t-step" data-idx="2">JSON→XML</span>
+              <span class="t-arrow">›</span>
+              <span class="t-step" data-idx="3">Content Modifier</span>
+              <span class="t-arrow">›</span>
+              <span class="t-step" data-idx="4">XSLT Map</span>
+              <span class="t-arrow">›</span>
+              <span class="t-step" data-idx="5">SAP Backend</span>
+            </div>
+          </div>
+          <div class="proj-chips">
+            <span class="chip">Groovy Scripting</span>
+            <span class="chip">XSLT</span>
+            <span class="chip">Request-Reply</span>
+            <span class="chip">Exception Subprocess</span>
+            <span class="chip">BTP Cockpit</span>
+            <span class="chip">Postman</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="proj-card rv rv-d1">
+        <div class="proj-top-bar"></div>
+        <div class="proj-inner">
+          <span class="proj-tag">SAP API Management</span>
+          <h3 class="proj-title">API Management &amp; Security Proxy</h3>
+          <p class="proj-desc">
+            Designed and deployed API Proxies in SAP API Portal to expose enterprise services securely. Configured API Key Verification, Quota Policies, Rate Limiting, and Spike Arrest — all tested with Postman under valid, invalid, and surge conditions.
+          </p>
+          <div class="spike-wrap">
+            <div class="spike-header">
+              <span class="spike-title">Spike Arrest — live simulation</span>
+              <button class="spike-trigger" onclick="triggerSpike()" id="spike-btn">Trigger Spike</button>
+            </div>
+            <canvas id="spike-canvas" aria-label="Spike arrest traffic simulation"></canvas>
+          </div>
+          <div class="proj-chips">
+            <span class="chip">API Proxy</span>
+            <span class="chip">API Key Verification</span>
+            <span class="chip">Quota Policy</span>
+            <span class="chip">Rate Limiting</span>
+            <span class="chip">Spike Arrest</span>
+            <span class="chip">Postman</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="section alt" id="contact">
+  <div class="s-wrap">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="s-eyebrow rv">Open to Opportunities</div>
+        <h2 class="contact-headline rv rv-d1">Ready to connect?</h2>
+        <p class="contact-body rv rv-d2">
+          Seeking SAP CPI Developer, SAP Integration Trainee, and SAP BTP Associate roles. Available for internships, graduate trainee programs, and full-time positions across India, the Gulf region, and remote. Response guaranteed within 24 hours.
+        </p>
+        <div class="contact-links rv rv-d3">
+          <a href="mailto:mohammad18yaseen@gmail.com" class="c-link">
+            <div class="c-link-icon">✉</div>
+            <div><div class="c-link-label">Email</div><div class="c-link-val">mohammad18yaseen@gmail.com</div></div>
+          </a>
+          <a href="https://github.com/SNMohammad-yaseen" target="_blank" rel="noopener" class="c-link">
+            <div class="c-link-icon">⌥</div>
+            <div><div class="c-link-label">GitHub</div><div class="c-link-val">SNMohammad-yaseen</div></div>
+          </a>
+          <a href="tel:+916300076108" class="c-link">
+            <div class="c-link-icon">✆</div>
+            <div><div class="c-link-label">Phone</div><div class="c-link-val">+91 63000 76108</div></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="rv rv-d2">
+        <div class="pm-card">
+          <div class="pm-topbar">
+            <div class="pm-circle" style="background:#3d5166"></div>
+            <div class="pm-circle" style="background:#3d5166"></div>
+            <div class="pm-circle" style="background:#3d5166"></div>
+            <span class="pm-title">POST /hire/yaseen — Send Request</span>
+          </div>
+          <div class="pm-method-row">
+            <span class="pm-method-badge">POST</span>
+            <input class="pm-endpoint" value="/hire/yaseen" readonly>
+            <button class="pm-send" id="pm-send" onclick="sendPM()">Send</button>
+          </div>
+          <div class="pm-form">
+            <div class="pm-row">
+              <span class="pm-key">"name"</span>
+              <input class="pm-input" id="pm-name" type="text" placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="pm-row">
+              <span class="pm-key">"company"</span>
+              <input class="pm-input" id="pm-company" type="text" placeholder="Company or org" autocomplete="organization">
+            </div>
+            <div class="pm-row">
+              <span class="pm-key">"email"</span>
+              <input class="pm-input" id="pm-email" type="email" placeholder="your@email.com" autocomplete="email">
+            </div>
+            <div class="pm-row">
+              <span class="pm-key">"role_type"</span>
+              <select class="pm-input pm-select" id="pm-role">
+                <option value="">Select...</option>
+                <option>Internship</option>
+                <option>Full-time</option>
+                <option>Graduate Trainee</option>
+                <option>Contract</option>
+              </select>
+            </div>
+            <div class="pm-row" style="align-items:start">
+              <span class="pm-key" style="padding-top:8px">"message"</span>
+              <textarea class="pm-input pm-ta" id="pm-msg" placeholder="Your message..."></textarea>
+            </div>
+            <div class="pm-terminal" id="pm-term"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>Mohammad Yaseen</strong> — SAP Integration Developer · Kadapa, Andhra Pradesh, India
+  </div>
+  <div class="footer-right">
+    <a href="#credential">Credential</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="mailto:mohammad18yaseen@gmail.com">Email</a>
+    <a href="https://github.com/SNMohammad-yaseen" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<!-- ════════════ JS ════════════ -->
+<script>
+/* ─── HERO CANVAS ─── */
+!function(){
+  const cv=document.getElementById('hero-canvas'),ctx=cv.getContext('2d');
+  let W,H,nodes=[],mouse={x:-9999,y:-9999};
+  const labels=['SAP BTP','CPI','iFlow','REST API','System A','XML','Groovy','System B','JSON','OData','XSLT'];
+  function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;init()}
+  function init(){
+    nodes=labels.map(l=>({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,label:l
+    }))
+  }
+  let packets=[],tick=0;
+  function spawn(a,b){packets.push({fx:a.x,fy:a.y,tx:b.x,ty:b.y,t:0,s:.009})}
+  function draw(){
+    requestAnimationFrame(draw);
+    ctx.clearRect(0,0,W,H);
+    nodes.forEach(n=>{
+      n.x+=n.vx;n.y+=n.vy;
+      if(n.x<30||n.x>W-30)n.vx*=-1;
+      if(n.y<30||n.y>H-30)n.vy*=-1;
+    });
+    // edges
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<160){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(45,125,210,${.06*(1-d/160)})`;ctx.lineWidth=.5;ctx.stroke()}
+    }
+    // mouse line
+    let c1=null,c2=null,d1=1e9,d2=1e9;
+    nodes.forEach(n=>{const d=Math.hypot(n.x-mouse.x,n.y-mouse.y);if(d<d1){c2=c1;d2=d1;c1=n;d1=d}else if(d<d2){c2=n;d2=d}});
+    if(c1&&c2&&d1<280){
+      ctx.beginPath();ctx.moveTo(c1.x,c1.y);ctx.lineTo(c2.x,c2.y);
+      const a=Math.max(0,(1-d1/280)*.5);
+      ctx.strokeStyle=`rgba(45,125,210,${a})`;ctx.lineWidth=1;ctx.stroke();
+    }
+    tick++;
+    if(tick%100===0){const a=nodes[Math.floor(Math.random()*nodes.length)],b=nodes[Math.floor(Math.random()*nodes.length)];if(a!==b)spawn(a,b)}
+    if(c1&&c2&&d1<200&&tick%35===0)spawn(c1,c2);
+    packets=packets.filter(p=>p.t<1);
+    packets.forEach(p=>{
+      p.t=Math.min(1,p.t+p.s);
+      const x=p.fx+(p.tx-p.fx)*p.t,y=p.fy+(p.ty-p.fy)*p.t;
+      ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(74,158,237,${.7*(1-Math.abs(p.t-.5)*1.8)})`;ctx.fill();
+    });
+    nodes.forEach(n=>{
+      const near=n===c1&&d1<280;
+      ctx.beginPath();ctx.arc(n.x,n.y,near?6:4,0,Math.PI*2);
+      ctx.fillStyle=near?'rgba(74,158,237,0.7)':'rgba(45,125,210,0.2)';ctx.fill();
+      if(near){
+        ctx.font='500 11px IBM Plex Mono,monospace';ctx.fillStyle='rgba(74,158,237,0.85)';
+        ctx.textAlign='center';ctx.fillText(n.label,n.x,n.y-12);
+      }
+    });
+  }
+  cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  cv.addEventListener('mouseleave',()=>{mouse.x=-9999;mouse.y=-9999});
+  window.addEventListener('resize',resize);
+  resize();draw();
+}();
+
+/* ─── BADGE TILT ─── */
+!function(){
+  const c=document.getElementById('badge-card');if(!c)return;
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/(r.width/2);
+    const dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    c.style.transform=`perspective(700px) rotateY(${dx*12}deg) rotateX(${-dy*12}deg) scale(1.03)`;
+    c.style.boxShadow=`${-dx*14}px ${dy*14}px 36px rgba(45,125,210,0.22)`;
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform='';c.style.boxShadow=''});
+}();
+
+/* ─── STACK NODE GRAPH ─── */
+!function(){
+  const cv=document.getElementById('stack-canvas'),ctx=cv.getContext('2d');
+  let W,H,hov=null;
+  const C={sap:'#2d7dd2',api:'#22c55e',data:'#d97706',tool:'#9333ea'};
+  const nodes=[
+    {id:'btp',    label:'SAP BTP',          cat:'sap', x:.27,y:.20},
+    {id:'cpi',    label:'SAP CPI',          cat:'sap', x:.44,y:.32},
+    {id:'apimgmt',label:'API Management',  cat:'sap', x:.64,y:.20},
+    {id:'iflow',  label:'iFlow Components',cat:'sap', x:.36,y:.55},
+    {id:'cockpit',label:'BTP Cockpit',     cat:'sap', x:.18,y:.68},
+    {id:'rest',   label:'REST APIs',       cat:'api', x:.73,y:.44},
+    {id:'odata',  label:'OData',           cat:'api', x:.82,y:.62},
+    {id:'soap',   label:'SOAP',            cat:'api', x:.76,y:.75},
+    {id:'sftp',   label:'SFTP Adapter',    cat:'api', x:.60,y:.82},
+    {id:'xslt',   label:'XSLT',           cat:'data',x:.12,y:.40},
+    {id:'groovy', label:'Groovy',          cat:'data',x:.12,y:.55},
+    {id:'xml',    label:'XML / JSON',      cat:'data',x:.25,y:.80},
+    {id:'msgmap', label:'Message Mapping', cat:'data',x:.46,y:.74},
+    {id:'postman',label:'Postman',         cat:'tool',x:.57,y:.52},
+    {id:'github', label:'GitHub',          cat:'tool',x:.50,y:.12},
+    {id:'sql',    label:'SQL',             cat:'tool',x:.84,y:.30},
+  ];
+  const edges=[
+    ['btp','cpi'],['btp','apimgmt'],['btp','cockpit'],['btp','github'],
+    ['cpi','iflow'],['cpi','xslt'],['cpi','groovy'],['cpi','rest'],['cpi','postman'],
+    ['apimgmt','rest'],['apimgmt','odata'],['apimgmt','soap'],['apimgmt','postman'],
+    ['iflow','xslt'],['iflow','groovy'],['iflow','msgmap'],['iflow','sftp'],
+    ['rest','xml'],['odata','xml'],['xml','msgmap'],['cockpit','iflow'],['sql','rest'],
+  ];
+  function resize(){
+    W=cv.offsetWidth;H=cv.offsetHeight;
+    cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;
+    ctx.scale(devicePixelRatio,devicePixelRatio);
+  }
+  function p(n){return{x:n.x*W,y:n.y*H}}
+  function conn(id){const s=new Set();edges.forEach(([a,b])=>{if(a===id)s.add(b);if(b===id)s.add(a)});return s}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const co=hov?conn(hov.id):new Set();
+    edges.forEach(([ai,bi])=>{
+      const a=nodes.find(n=>n.id===ai),b=nodes.find(n=>n.id===bi);
+      if(!a||!b)return;
+      const pa=p(a),pb=p(b);
+      const hi=hov&&(hov.id===ai||hov.id===bi);
+      ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);
+      ctx.strokeStyle=hi?'rgba(45,125,210,0.5)':hov?'rgba(255,255,255,0.03)':'rgba(255,255,255,0.07)';
+      ctx.lineWidth=hi?1:0.5;ctx.stroke();
+    });
+    nodes.forEach(n=>{
+      const {x,y}=p(n),col=C[n.cat];
+      const isH=hov&&hov.id===n.id,isCo=hov&&co.has(n.id),dim=hov&&!isH&&!isCo;
+      const r=isH?8:6;
+      ctx.globalAlpha=dim?.18:1;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();
+      if(isH||isCo){
+        ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);
+        ctx.strokeStyle=col+'44';ctx.lineWidth=1.5;ctx.stroke();
+      }
+      ctx.font=(isH?'500 12px':'11px')+' IBM Plex Mono,monospace';
+      ctx.fillStyle=isH?'#e2eaf4':isCo?'#a8c5e0':'#3d5166';
+      ctx.textAlign='center';ctx.fillText(n.label,x,y-r-6);
+      ctx.globalAlpha=1;
+    });
+  }
+  cv.addEventListener('mousemove',e=>{
+    const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+    let f=null;
+    nodes.forEach(n=>{const{x,y}=p(n);if(Math.hypot(x-mx,y-my)<18)f=n});
+    if(f!==hov){hov=f;draw()}
+    cv.style.cursor=f?'pointer':'crosshair';
+  });
+  cv.addEventListener('mouseleave',()=>{hov=null;draw()});
+  window.addEventListener('resize',()=>{resize();draw()});
+  resize();draw();
+}();
+
+/* ─── PIPELINE STEPPER ─── */
+!function(){
+  const steps=document.querySelectorAll('#pipe1 .t-step');let i=0;
+  function tick(){
+    steps.forEach(s=>s.classList.remove('active'));
+    steps[i].classList.add('active');
+    i=(i+1)%steps.length;
+  }
+  setInterval(tick,950);tick();
+}();
+
+/* ─── SPIKE CANVAS ─── */
+!function(){
+  const cv=document.getElementById('spike-canvas'),ctx=cv.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  window.triggerSpike=function(){
+    for(let i=0;i<32;i++)setTimeout(()=>particles.push({
+      x:0,y:H*.2+Math.random()*H*.6,vx:2+Math.random()*2,vy:(Math.random()-.5)*.8,
+      r:2.5+Math.random()*1.5,spike:true,blocked:false,bx:0,by:0,a:1
+    }),i*15);
+  };
+  function frame(){
+    requestAnimationFrame(frame);
+    ctx.clearRect(0,0,W,H);
+    const gx=W*.56;
+    // gate
+    ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);
+    ctx.strokeStyle='rgba(34,197,94,0.25)';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='9px IBM Plex Mono,monospace';
+    ctx.fillStyle='rgba(34,197,94,0.5)';ctx.textAlign='center';ctx.fillText('SPIKE ARREST',gx,10);
+    ctx.fillStyle='rgba(61,81,102,0.8)';ctx.textAlign='left';ctx.fillText('Incoming',4,10);
+    ctx.textAlign='right';ctx.fillText('Backend',W-4,10);
+    // normal traffic
+    if(Math.random()<.04)particles.push({x:0,y:H*.2+Math.random()*H*.6,vx:1.2+Math.random(),vy:(Math.random()-.5)*.4,r:2,spike:false,blocked:false,bx:0,by:0,a:1});
+    particles.forEach(p=>{
+      if(!p.blocked){p.x+=p.vx;p.y+=p.vy;if(p.spike&&p.x>=gx-4){p.blocked=true;p.bx=p.x;p.by=p.y}}
+      else{p.by+=1+Math.random()*.6;p.a-=.025}
+      ctx.globalAlpha=Math.max(0,p.a);
+      ctx.beginPath();ctx.arc(p.blocked?p.bx:p.x,p.blocked?p.by:p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.blocked?'rgba(220,38,38,0.8)':'rgba(45,125,210,0.7)';ctx.fill();
+      ctx.globalAlpha=1;
+    });
+    particles=particles.filter(p=>p.a>0&&p.x<W+10&&(!p.blocked||p.by<H+20));
+  }
+  window.addEventListener('resize',resize);resize();frame();
+}();
+
+/* ─── POSTMAN FORM ─── */
+function sendPM(){
+  const n=document.getElementById('pm-name').value.trim();
+  const e=document.getElementById('pm-email').value.trim();
+  const c=document.getElementById('pm-company').value.trim();
+  const r=document.getElementById('pm-role').value;
+  const m=document.getElementById('pm-msg').value.trim();
+  const term=document.getElementById('pm-term');
+  const btn=document.getElementById('pm-send');
+  if(!n||!e||!m){
+    term.className='pm-terminal on';
+    term.innerHTML='<span class="t-err">Error 400 · "name", "email", "message" are required fields.</span>';
+    return;
+  }
+  btn.disabled=true;btn.textContent='Sending...';
+  term.className='pm-terminal on';term.innerHTML='';
+  const lines=[
+    '> Establishing connection...',
+    '> Authenticating request...',
+    `> Routing to Mohammad Yaseen...`,
+    '> Processing payload...',
+    '> Confirming availability...',
+  ];
+  let i=0;
+  function step(){
+    if(i<lines.length){
+      const d=document.createElement('div');d.className='t-line';d.textContent=lines[i];
+      term.appendChild(d);i++;setTimeout(step,360);
+    } else {
+      setTimeout(()=>{
+        const d=document.createElement('div');d.className='t-ok';
+        d.textContent='HTTP/1.1  200 OK  ·  Request transmitted successfully ✓';
+        term.appendChild(d);
+        const d2=document.createElement('div');d2.className='t-line';d2.style.marginTop='4px';
+        d2.textContent=`"Thank you ${n}. I will respond within 24 hours."`;
+        term.appendChild(d2);
+        btn.disabled=false;btn.textContent='Send';
+      },380);
+    }
+  }
+  step();
+  setTimeout(()=>{
+    const sub=encodeURIComponent(`[Portfolio Enquiry] ${r||'Role'} – ${c||n}`);
+    const body=encodeURIComponent(`Name: ${n}\nCompany: ${c}\nEmail: ${e}\nRole: ${r}\n\nMessage:\n${m}`);
+    window.open(`mailto:mohammad18yaseen@gmail.com?subject=${sub}&body=${body}`,'_blank');
+  },2400);
+}
+
+/* ─── SCROLL REVEAL ─── */
+!function(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+}();
+</script>
+</body>
+</html>
